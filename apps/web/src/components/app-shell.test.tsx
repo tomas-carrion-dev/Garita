@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router';
 
@@ -115,6 +115,19 @@ it('un grupo suma los pendientes de sus secciones y las lista con su contador', 
     'href',
     '/incidentes/cola',
   );
+});
+
+it('la lupa ofrece las secciones, las notificaciones y los accesos de la cuenta', async () => {
+  renderShell();
+  await userEvent.click(screen.getByRole('button', { name: 'Ir a una sección' }));
+  const links = within(screen.getByRole('list', { name: 'Secciones' })).getAllByRole('link');
+  expect(links.map((link) => link.getAttribute('href'))).toEqual([
+    '/turnos',
+    '/incidentes',
+    '/incidentes/cola',
+    '/preferencias',
+    '/suscripcion',
+  ]);
 });
 
 it('sin pendientes el grupo no muestra contador', () => {

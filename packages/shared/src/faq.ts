@@ -1021,17 +1021,23 @@ function normalize(text: string) {
     .toLowerCase();
 }
 
+/** Si el texto contiene todas las palabras buscadas, sin distinguir mayúsculas ni tildes. */
+export function matchesSearch(text: string, query: string): boolean {
+  const haystack = normalize(text);
+  return normalize(query)
+    .split(/\s+/)
+    .filter(Boolean)
+    .every((word) => haystack.includes(word));
+}
+
 /** Busca en pregunta, respuesta y tema, sin distinguir mayúsculas ni tildes. */
 export function searchFaq(entries: readonly FaqEntry[], query: string): FaqEntry[] {
-  const words = normalize(query).split(/\s+/).filter(Boolean);
-  if (words.length === 0) return [...entries];
-  return entries.filter((entry) => {
-    const haystack = normalize([entry.topic, entry.question, ...entry.answer].join(' ')).replaceAll(
-      '**',
-      '',
-    );
-    return words.every((word) => haystack.includes(word));
-  });
+  return entries.filter((entry) =>
+    matchesSearch(
+      [entry.topic, entry.question, ...entry.answer].join(' ').replaceAll('**', ''),
+      query,
+    ),
+  );
 }
 
 /** Agrupa por tema manteniendo el orden en que aparece cada tema. */

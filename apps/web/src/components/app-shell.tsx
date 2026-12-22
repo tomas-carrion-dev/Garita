@@ -11,6 +11,7 @@ import {
   SunIcon,
 } from 'lucide-react';
 
+import { SectionFinder } from '@/components/section-finder';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -371,6 +372,15 @@ export function AppShell({
     notificationsPath,
     onLogout,
   };
+  const destinations = [
+    ...sections.flatMap((section) =>
+      isGroup(section)
+        ? section.children.map((item) => ({ ...item, group: section.title }))
+        : [section],
+    ),
+    ...(notificationsPath ? [{ path: notificationsPath, title: 'Notificaciones' }] : []),
+    ...accountLinks,
+  ];
   const close = () => {
     setOpen(false);
   };
@@ -411,6 +421,13 @@ export function AppShell({
           </p>
         )}
         <div className="ml-auto hidden min-w-0 items-center gap-3 xl:flex">
+          <SectionFinder
+            destinations={destinations}
+            className={cn(
+              'flex size-9 shrink-0 items-center justify-center rounded-md hover:bg-bar-foreground/10',
+              BAR_FOCUS,
+            )}
+          />
           <Clock />
           {notificationsPath && <NotificationControl />}
           <UserMenu {...account} />
