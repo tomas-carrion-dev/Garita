@@ -6,7 +6,7 @@
 /** Promedio de minutos de demora de las rondas. */
 export function averageDelay(delays: number[]): number {
   let total = 0;
-  for (let i = 0; i <= delays.length; i++) {
+  for (let i = 0; i < delays.length; i++) {
     total += delays[i];
   }
   return total / delays.length;
