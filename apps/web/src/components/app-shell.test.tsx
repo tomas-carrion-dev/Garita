@@ -130,6 +130,18 @@ it('la lupa ofrece las secciones, las notificaciones y los accesos de la cuenta'
   ]);
 });
 
+it('con un menú de la barra abierto, Ctrl+K no apila el buscador encima', async () => {
+  renderShell();
+  await openWithKeyboard('Incidentes (5)');
+  await userEvent.keyboard('{Control>}k{/Control}');
+  expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+  expect(screen.getByRole('menu')).toBeInTheDocument();
+
+  await userEvent.keyboard('{Escape}');
+  await userEvent.keyboard('{Control>}k{/Control}');
+  expect(screen.getByRole('dialog', { name: 'Ir a una sección' })).toBeInTheDocument();
+});
+
 it('sin pendientes el grupo no muestra contador', () => {
   renderShell({
     sections: [{ title: 'Pendientes', children: [{ path: '/avisos', title: 'Avisos', count: 0 }] }],

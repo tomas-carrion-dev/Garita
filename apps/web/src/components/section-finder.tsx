@@ -102,8 +102,13 @@ export function SectionFinder({
       if (!(event.ctrlKey || event.metaKey) || event.shiftKey || event.altKey) return;
       if (event.key.toLowerCase() !== 'k') return;
       event.preventDefault();
-      // Con otro diálogo abierto no se apila encima.
-      if (document.querySelector('[role="dialog"], [role="alertdialog"]')) return;
+      // Con otro diálogo, menú o lista desplegable abiertos no se apila encima.
+      if (
+        document.querySelector(
+          '[role="dialog"],[role="alertdialog"],[role="menu"],[role="listbox"]',
+        )
+      )
+        return;
       setOpen(true);
     };
     window.addEventListener('keydown', onKey);
